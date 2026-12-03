@@ -1,0 +1,17 @@
+{
+  "name": "@p2arthur/post-quantum-verify-sdk",
+  "version": "0.1.0",
+  "description": "Inventory cryptography, verify post-quantum TLS, and prepare migration changes.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./src/index.js" },
+    "./node": { "types": "./node.d.ts", "default": "./src/node.js" }
+  },
+  "types": "./index.d.ts",
+  "bin": { "pqverify": "./bin/pqverify.js" },
+  "files": ["src", "bin", "index.d.ts", "node.d.ts", "docs/references.md"],
+  "scripts": { "test": "node --test" },
+  "sideEffects": false,
+  "publishConfig": { "access": "public" }
+}
