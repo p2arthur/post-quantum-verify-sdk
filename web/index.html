@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171c25">
+  <meta name="description" content="Scan your project for RSA and other classical algorithms and get a post-quantum migration report. Your files stay on your device.">
+  <title>pqverify · Assessment studio</title>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to assessment</a>
+  <div class="studio">
+    <aside class="rail" aria-label="Assessment navigation">
+      <div class="brand">
+        <span class="brand-mark" data-icon="shield"></span>
+        <div><span class="brand-name">pqverify</span><span class="brand-subtitle">Assessment studio</span></div>
+      </div>
+      <button class="button new-assessment" type="button" id="new-assessment"><span data-icon="plus"></span>New assessment</button>
+      <nav class="navigation" aria-label="Workspace">
+        <p class="rail-label">Workspace</p>
+        <button type="button" class="nav-item" data-view="import" aria-current="page"><span data-icon="folder"></span><span>Import project</span></button>
+        <button type="button" class="nav-item" data-view="findings" disabled><span data-icon="list"></span><span>Findings</span><span id="nav-count" class="nav-count" hidden></span></button>
+        <button type="button" class="nav-item" data-view="report" disabled><span data-icon="report"></span><span>Report</span></button>
+      </nav>
+      <div class="rail-project" id="rail-project" hidden>
+        <p class="rail-label">Current project</p>
+        <div><span data-icon="box"></span><span id="rail-project-name"></span></div>
+      </div>
+      <div class="rail-footer">
+        <div class="rail-privacy"><span data-icon="lock"></span><span>Local assessment<br><small>Files stay on this device</small></span></div>
+        <a class="devloot" href="https://devloot.xyz/" target="_blank" rel="noreferrer">Built by DevLoot <span data-icon="external"></span></a>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <header class="workspace-bar">
+        <div class="breadcrumb"><span>Workspace</span><span data-icon="chevron-right"></span><strong id="view-label">Import project</strong></div>
+        <span class="local-status"><span></span> In-browser scan</span>
+      </header>
+      <div class="workspace-content" id="workspace-content">
+        <section class="import-view" id="view-import" aria-labelledby="import-heading">
+          <div class="import-intro">
+            <h1 id="import-heading" tabindex="-1">Find the cryptography <span>quantum computers</span> could break</h1>
+            <p>Scan for RSA and other classical algorithms. Get a post-quantum migration report. <strong>Files stay on your device.</strong></p>
+          </div>
+          <div class="drop-zone" id="drop-zone">
+            <div class="file-illustration" aria-hidden="true">
+              <span class="file-orbit"></span><span class="file-orbit file-orbit-outer"></span>
+              <span class="file-sheet file-sheet-back"><span data-icon="file"></span></span>
+              <span class="file-sheet file-sheet-middle"><span data-icon="key"></span></span>
+              <span class="file-sheet file-sheet-front"><span data-icon="code"></span><i></i><i></i></span>
+              <span class="file-shield" data-icon="shield"></span>
+            </div>
+            <h2>Drop a folder or ZIP</h2>
+            <p>Or choose a local project to scan.</p>
+            <div class="button-row">
+              <button class="button primary" type="button" data-pick="folder"><span data-icon="folder"></span>Choose folder</button>
+              <button class="button secondary" type="button" data-pick="zip"><span data-icon="archive"></span>Choose ZIP</button>
+            </div>
+          </div>
+          <div class="selected-project" id="selected-project" hidden>
+            <div class="selected-header">
+              <span class="selection-icon" data-icon="box"></span>
+              <div><h2 id="selection-name"></h2><p id="selection-detail"></p></div>
+            </div>
+            <ul class="file-preview" id="file-preview" hidden aria-label="Selected source files"></ul>
+            <div class="scan-progress" id="scan-progress" hidden>
+              <span id="progress-label">Scanning source</span>
+              <progress id="progress-meter" aria-label="Assessment progress"></progress>
+            </div>
+            <div class="button-row selected-actions">
+              <button class="button primary" type="button" id="run-assessment"><span data-icon="scan"></span>Run assessment</button>
+              <button class="button secondary" type="button" id="cancel-assessment" hidden>Cancel</button>
+              <button class="button quiet" type="button" id="change-project">Change project</button>
+            </div>
+          </div>
+          <p class="error-message" id="import-error" role="alert" hidden></p>
+          <div class="import-options" id="sample-options">
+            <button type="button" class="button sample-button" id="sample-project"><span data-icon="flask"></span>Try a sample project<span data-icon="arrow-right"></span></button>
+          </div>
+          <div class="scan-scope" aria-label="Assessment scope">
+            <div><span data-icon="key"></span><span>Algorithms &amp; signatures</span></div>
+            <div><span data-icon="terminal"></span><span>TLS &amp; SSH configuration</span></div>
+            <div><span data-icon="route"></span><span>Migration guidance</span></div>
+          </div>
+        </section>
+
+        <section class="results-view" id="view-findings" aria-labelledby="findings-heading" hidden>
+          <div class="results-heading">
+            <div><h1 id="findings-heading" tabindex="-1">Findings</h1><p id="findings-summary"></p></div>
+            <button class="button primary" type="button" data-open-report>View report<span data-icon="arrow-right"></span></button>
+          </div>
+          <div class="metrics" id="findings-metrics" aria-label="Finding counts"></div>
+          <div class="findings-panel">
+            <div class="findings-toolbar">
+              <div id="finding-filters" class="finding-filters" role="group" aria-label="Filter by status"></div>
+              <label class="search"><span data-icon="search"></span><input id="finding-search" type="search" placeholder="Search findings" aria-label="Search findings"></label>
+            </div>
+            <div class="findings-table-wrap" id="findings-table-wrap">
+              <table class="findings-table"><thead><tr><th scope="col">Algorithm or signal</th><th scope="col">Status</th><th scope="col">Location</th></tr></thead><tbody id="findings-rows"></tbody></table>
+            </div>
+            <p class="empty-findings" id="empty-findings" hidden></p>
+            <div class="findings-pagination" id="findings-pagination" hidden>
+              <span id="findings-range"></span>
+              <div><button class="button small secondary" id="findings-prev" type="button" aria-label="Previous findings page"><span data-icon="chevron-left"></span></button><button class="button small secondary" id="findings-next" type="button" aria-label="Next findings page"><span data-icon="chevron-right"></span></button></div>
+            </div>
+          </div>
+          <p class="coverage-note" id="findings-coverage"></p>
+        </section>
+
+        <section class="results-view" id="view-report" aria-labelledby="report-heading" hidden>
+          <div class="results-heading">
+            <div><h1 id="report-heading" tabindex="-1">Assessment report</h1><p id="report-project"></p></div>
+            <div class="report-downloads">
+              <button type="button" class="button secondary" id="download-json"><span data-icon="code"></span>JSON</button>
+              <button type="button" class="button primary" id="download-markdown"><span data-icon="download"></span>Markdown</button>
+            </div>
+          </div>
+          <div class="metrics report-metrics" id="report-metrics" aria-label="Report counts"></div>
+          <div id="report-actions" class="report-actions"></div>
+          <div class="report-panel">
+            <div class="report-panel-heading"><span data-icon="route"></span><h2>Migration playbooks</h2></div>
+            <div id="report-playbooks"></div>
+          </div>
+          <div class="report-panel" id="report-evidence-panel">
+            <div class="report-panel-heading"><span data-icon="list"></span><h2>Source evidence</h2><button class="button text-button" type="button" id="report-view-findings">View all findings <span data-icon="arrow-right"></span></button></div>
+            <ul id="report-evidence"></ul>
+          </div>
+          <p class="coverage-note" id="report-coverage"></p>
+        </section>
+      </div>
+      <footer class="workspace-footer"><span><span data-icon="lock"></span>Files stay on this device</span><span>Source assessment · Live TLS and SSH checked separately</span></footer>
+    </main>
+  </div>
+  <input id="folder-input" type="file" webkitdirectory multiple hidden aria-label="Choose project folder">
+  <input id="zip-input" type="file" accept=".zip,application/zip" hidden aria-label="Choose ZIP archive">
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  <noscript><p class="no-script">Enable JavaScript to assess a project in pqverify.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

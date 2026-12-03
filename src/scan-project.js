@@ -1,9 +1,7 @@
 import { open, readdir, realpath } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { inspectSources, isSourcePath, shouldDescend } from './inventory.js'
-
-const defaultMaxFileBytes = 512 * 1024
+import { defaultMaxFileBytes, inspectSources, isSourcePath, mergeInventory, shouldDescend } from './inventory.js'
 
 async function* walk(root, relative, coverage) {
   const entries = await readdir(join(root, relative), { withFileTypes: true })
@@ -54,11 +52,7 @@ export async function scanProject(directory = '.', { maxFileBytes = defaultMaxFi
       report.filesSkipped += 1
       continue
     }
-    const result = inspectSources([{ path, text: source }])
-    report.filesScanned += result.filesScanned
-    report.filesSkipped += result.filesSkipped
-    for (const status of Object.keys(report.counts)) report.counts[status] += result.counts[status]
-    for (const finding of result.findings) report.findings.push(finding)
+    mergeInventory(report, inspectSources([{ path, text: source }]))
   }
   return { ...report, coverage }
 }

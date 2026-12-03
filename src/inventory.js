@@ -5,6 +5,8 @@ const namedFile = /^(?:Dockerfile(?:\..+)?|Containerfile(?:\..+)?|Makefile|nginx
 const skipDir = /^(?:\.git|\.hg|\.svn|\.next|\.nuxt|\.venv|\.cache|\.terraform|node_modules|bower_components|vendor|dist|build|coverage|target|venv|__pycache__|\.turbo|third-party-licenses|graphify-out)$/i
 const skipFile = /^(?:\.env(?:\.|$)|\.npmrc$|.*(?:secret|credentials?).*\.(?:json|ya?ml|ini|toml)$|package-lock\.json$|bun\.lockb?$|npm-shrinkwrap\.json$|pnpm-lock\.yaml$|yarn\.lock$|.*\.min\.[cm]?js$|.*\.(?:map|snap)$)/i
 
+export const defaultMaxFileBytes = 512 * 1024
+
 export function shouldDescend(name) {
   return !skipDir.test(name)
 }
@@ -88,4 +90,11 @@ export function inspectSources(files) {
   const counts = { classical: 0, review: 0, hybrid: 0, 'legacy-hybrid': 0, 'post-quantum': 0, symmetric: 0 }
   for (const { status } of findings) counts[status] += 1
   return { schemaVersion: 1, filesScanned, filesSkipped, counts, findings }
+}
+
+export function mergeInventory(target, source) {
+  target.filesScanned += source.filesScanned
+  target.filesSkipped += source.filesSkipped
+  for (const status of Object.keys(target.counts)) target.counts[status] += source.counts[status]
+  for (const finding of source.findings) target.findings.push(finding)
 }

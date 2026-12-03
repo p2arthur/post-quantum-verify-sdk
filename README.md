@@ -14,6 +14,19 @@ pqverify run
 
 To run directly from the checkout, use `node bin/pqverify.js run /path/to/project`. To install it into another project before publication, use `npm install /path/to/post-quantum-verify-sdk` and `npx pqverify run` there.
 
+## Run the browser UI
+
+The browser build requires Node.js 22.12 or later.
+
+```sh
+npm --prefix web ci
+npm --prefix web run dev
+```
+
+Open the address printed by Vite. Import a local folder or ZIP, run the assessment, and view searchable findings and migration playbooks. The report is available in the browser and as Markdown or JSON. For a static build, run `npm --prefix web run build` and serve `web/dist/`.
+
+The browser runs the same source inventory and report logic without uploading project files. It reads supported source and configuration files up to 512 KiB per file, with a scan limit of 12,000 eligible files or 64 MiB of source. ZIP uploads are limited to 100 MiB. Use `pqverify tls` for live TLS evidence and collect SSH observations separately.
+
 ## Audit a project
 
 The inventory covers common RSA and elliptic-curve calls, JWTs, TLS and SSH config, Algorand and other wallet integrations, detached signatures and fixed signature widths, and symmetric primitives such as AES and HMAC. Findings include file, line, algorithm or capability, and migration status. Suggested steps include verification, rollback, and references.
